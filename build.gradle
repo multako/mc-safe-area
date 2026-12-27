@@ -1,0 +1,46 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.7' apply false
+    id 'net.fabricmc.fabric-loom-remap' version '1.19.7' apply false
+}
+
+def target = findProperty('target') ?: '26.4'
+def targets = [
+    '1.21.3' : [family: 'classic', fapi: '0.114.1+1.21.3',  range: '>=1.21.3 <=1.21.5'],
+    '1.21.11': [family: 'mid',     fapi: '0.141.1+1.21.11', range: '>=1.21.6 <=1.21.11'],
+    '26.1.2' : [family: 'modern',  fapi: '0.155.3+26.1.2',  range: '>=26.1 <26.2', opener: 'open261'],
+    '26.4'   : [family: 'modern',  fapi: '0.169.3+26.4',    range: '>=26.2',       opener: 'open262'],
+]
+def t = targets[target]
+if (t == null) throw new GradleException("Unknown target ${target}. Use one of ${targets.keySet()}")
+def obfuscated = target.startsWith('1.')
+def javaRelease = obfuscated ? 21 : 25
+
+apply plugin: obfuscated ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
+
+version = "1.0.0+mc${target}"
+base.archivesName = 'safearea'
+
+sourceSets.main {
+    java.srcDirs = ['src/common/java', "src/${t.family}/java"] + (t.opener ? ["src/${t.opener}/java"] : [])
+    resources.srcDirs = ["src/${t.family}/resources"]
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${target}"
+    if (obfuscated) {
+        mappings loom.officialMojangMappings()
+        modImplementation 'net.fabricmc:fabric-loader:0.20.1'
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${t.fapi}"
+    } else {
+        implementation 'net.fabricmc:fabric-loader:0.20.1'
+        implementation "net.fabricmc.fabric-api:fabric-api:${t.fapi}"
+    }
+}
+
+processResources {
+    def props = [version: project.version, mc_range: t.range]
+    inputs.properties props
+    filesMatching('fabric.mod.json') { expand props }
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = javaRelease }

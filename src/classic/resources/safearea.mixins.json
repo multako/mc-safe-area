@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "dev.safearea.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "GuiMixin",
+    "BossBarMixin",
+    "SubtitleMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
