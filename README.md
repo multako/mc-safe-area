@@ -17,6 +17,10 @@ Bedrock-style safe area: pulls the HUD toward the centre. Type `/safearea` in ga
 - Title screen: copyright line moves; version line too on 26.3+.
 - Settings button in Mod Menu (optional).
 
+## 1.2.0
+- Titles, footer buttons and separator lines of the game's own menus move inward vertically. Mod screens are untouched.
+- Chat moves while typing, with a toggle (26.3 only).
+
 ## Build on GitHub (nothing to install)
 1. Make a new repository and upload the contents of this folder, including `.github`.
 2. Open the Actions tab and run `build` (it also runs on push).

@@ -30,12 +30,22 @@ public class SafeAreaScreen extends Screen {
         addRenderableWidget(new Slider(x, y + 24, "Safe Area Height", SafeArea.MIN_SIZE, 100, s.height, v -> s.height = v));
         addRenderableWidget(new Slider(x, y + 48, "Horizontal Offset", -100, 100, s.offsetX, v -> s.offsetX = v));
         addRenderableWidget(new Slider(x, y + 72, "Vertical Offset", -100, 100, s.offsetY, v -> s.offsetY = v));
+        if (Opener.CHAT_TOGGLE) {
+            addRenderableWidget(Button.builder(chatLabel(), b -> {
+                SafeArea.settings.moveTypingChat = !SafeArea.settings.moveTypingChat;
+                b.setMessage(chatLabel());
+            }).bounds(x, y + 96, 200, 20).build());
+        }
         addRenderableWidget(Button.builder(Component.literal("Reset"), b -> {
             SafeArea.settings = new SafeArea.Settings();
             rebuildWidgets();
-        }).bounds(x, y + 104, 98, 20).build());
+        }).bounds(x, y + 124, 98, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose())
-                .bounds(x + 102, y + 104, 98, 20).build());
+                .bounds(x + 102, y + 124, 98, 20).build());
+    }
+
+    private static Component chatLabel() {
+        return Component.literal("Move Chat While Typing: " + (SafeArea.settings.moveTypingChat ? "ON" : "OFF"));
     }
 
     @Override

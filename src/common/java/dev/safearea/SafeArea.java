@@ -17,6 +17,7 @@ public final class SafeArea {
         public int height = 90;
         public int offsetX = 0;
         public int offsetY = 0;
+        public boolean moveTypingChat = true;
     }
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();

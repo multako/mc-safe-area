@@ -2,7 +2,9 @@
   "required": true,
   "package": "dev.safearea.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": [],
+  "client": [
+    "MenuLayoutMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

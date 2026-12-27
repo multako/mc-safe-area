@@ -3,7 +3,8 @@
   "package": "dev.safearea.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "LocatorMixin"
+    "LocatorMixin",
+    "MenuLayoutMixin"
   ],
   "injectors": {
     "defaultRequire": 1

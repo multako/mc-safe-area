@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "dev.safearea.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "LocatorMixin",
+    "VersionTextMixin",
+    "MenuLayoutMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

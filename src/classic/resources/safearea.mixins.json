@@ -5,7 +5,8 @@
   "client": [
     "GuiMixin",
     "BossBarMixin",
-    "SubtitleMixin"
+    "SubtitleMixin",
+    "MenuLayoutMixin"
   ],
   "injectors": {
     "defaultRequire": 1
