@@ -8,6 +8,9 @@
   "entrypoints": {
     "client": [
       "dev.safearea.SafeAreaClient"
+    ],
+    "modmenu": [
+      "dev.safearea.ModMenuIntegration"
     ]
   },
   "depends": {
@@ -17,5 +20,8 @@
   },
   "mixins": [
     "safearea.mixins.json"
-  ]
+  ],
+  "suggests": {
+    "modmenu": "*"
+  }
 }

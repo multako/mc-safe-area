@@ -1,5 +1,6 @@
 package dev.safearea;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -8,8 +9,16 @@ import net.minecraft.network.chat.Component;
 import java.util.function.IntConsumer;
 
 public class SafeAreaScreen extends Screen {
-    public SafeAreaScreen() {
+    private final Screen parent;
+
+    public SafeAreaScreen(Screen parent) {
         super(Component.literal("Screen Safe Area"));
+        this.parent = parent;
+    }
+
+    @Override
+    public void onClose() {
+        Opener.show(Minecraft.getInstance(), parent);
     }
 
     @Override

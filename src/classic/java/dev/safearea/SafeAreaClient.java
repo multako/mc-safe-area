@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 public class SafeAreaClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        TitleMenu.register();
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) ->
                 dispatcher.register(ClientCommandManager.literal("safearea").executes(context -> {
                     SafeArea.openRequested = true;
@@ -16,7 +17,7 @@ public class SafeAreaClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (SafeArea.openRequested) {
                 SafeArea.openRequested = false;
-                client.setScreen(new SafeAreaScreen());
+                Opener.show(client, new SafeAreaScreen(null));
             }
         });
     }

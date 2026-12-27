@@ -5,11 +5,11 @@ plugins {
 
 def target = findProperty('target') ?: '26.4'
 def targets = [
-    '1.21.3' : [family: 'classic', fapi: '0.114.1+1.21.3',  range: '>=1.21.3 <=1.21.5'],
-    '1.21.11': [family: 'mid',     fapi: '0.141.1+1.21.11', range: '>=1.21.6 <=1.21.11'],
-    '26.1.2' : [family: 'modern',  fapi: '0.155.3+26.1.2',  range: '>=26.1 <26.2', opener: 'open261'],
-    '26.3'   : [family: 'modern',  fapi: '0.164.0+26.3',    range: '>=26.3 <26.4', opener: 'open262'],
-    '26.4'   : [family: 'modern',  fapi: '0.169.3+26.4',    range: '>=26.2',       opener: 'open262'],
+    '1.21.3' : [modmenu: '12.0.0', family: 'classic', fapi: '0.114.1+1.21.3',  range: '>=1.21.3 <=1.21.5'],
+    '1.21.11': [modmenu: '17.0.0', family: 'mid',     fapi: '0.141.1+1.21.11', range: '>=1.21.6 <=1.21.11'],
+    '26.1.2' : [modmenu: '18.0.0', family: 'modern',  fapi: '0.155.3+26.1.2',  range: '>=26.1 <26.2', opener: 'open261'],
+    '26.3'   : [modmenu: '21.0.3', family: 'modern',  fapi: '0.164.0+26.3',    range: '>=26.3 <26.4', opener: 'open262'],
+    '26.4'   : [modmenu: '22.0.0-rc.1', family: 'modern',  fapi: '0.169.3+26.4',    range: '>=26.4',       opener: 'open262'],
 ]
 def t = targets[target]
 if (t == null) throw new GradleException("Unknown target ${target}. Use one of ${targets.keySet()}")
@@ -18,12 +18,16 @@ def javaRelease = obfuscated ? 21 : 25
 
 apply plugin: obfuscated ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
 
-version = "1.0.0+mc${target}"
+version = "1.1.0+mc${target}"
 base.archivesName = 'safearea'
 
 sourceSets.main {
     java.srcDirs = ['src/common/java', "src/${t.family}/java"] + (t.opener ? ["src/${t.opener}/java"] : [])
-    resources.srcDirs = ["src/${t.family}/resources"]
+    resources.srcDirs = ["src/${t.family}/resources"] + (t.opener ? ["src/${t.opener}/resources"] : [])
+}
+
+repositories {
+    maven { url = 'https://maven.terraformersmc.com/' }
 }
 
 dependencies {
@@ -32,9 +36,11 @@ dependencies {
         mappings loom.officialMojangMappings()
         modImplementation 'net.fabricmc:fabric-loader:0.20.1'
         modImplementation "net.fabricmc.fabric-api:fabric-api:${t.fapi}"
+        modCompileOnly("com.terraformersmc:modmenu:${t.modmenu}") { transitive = false }
     } else {
         implementation 'net.fabricmc:fabric-loader:0.20.1'
         implementation "net.fabricmc.fabric-api:fabric-api:${t.fapi}"
+        compileOnly("com.terraformersmc:modmenu:${t.modmenu}") { transitive = false }
     }
 }
 

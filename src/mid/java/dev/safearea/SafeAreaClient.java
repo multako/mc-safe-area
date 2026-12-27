@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 public class SafeAreaClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        TitleMenu.register();
         move(VanillaHudElements.SPECTATOR_MENU, Layout.Anchor.BOTTOM);
         move(VanillaHudElements.HOTBAR, Layout.Anchor.BOTTOM);
         move(VanillaHudElements.ARMOR_BAR, Layout.Anchor.BOTTOM);
@@ -37,7 +38,7 @@ public class SafeAreaClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (SafeArea.openRequested) {
                 SafeArea.openRequested = false;
-                client.setScreen(new SafeAreaScreen());
+                Opener.show(client, new SafeAreaScreen(null));
             }
         });
     }

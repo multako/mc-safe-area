@@ -7,9 +7,15 @@ Bedrock-style safe area: pulls the HUD toward the centre. Type `/safearea` in ga
 | mc1.21.3 | 1.21.3 - 1.21.5 | mixins |
 | mc1.21.11 | 1.21.6 - 1.21.11 | Fabric HUD API |
 | mc26.1.2 | 26.1.x | Fabric HUD API |
-| mc26.4 | 26.2+ | Fabric HUD API |
+| mc26.3 | 26.3 | Fabric HUD API |
+| mc26.4 | 26.4+ | Fabric HUD API |
 
 **Status: not yet compiled or tested in game.** The listed ranges are intended, not confirmed.
+
+## 1.1.0
+- Locator bar dots move with the HUD (1.21.6 - 1.21.11 and 26.3+, not yet 26.1.x).
+- Title screen: copyright line moves; version line too on 26.3+.
+- Settings button in Mod Menu (optional).
 
 ## Build on GitHub (nothing to install)
 1. Make a new repository and upload the contents of this folder, including `.github`.

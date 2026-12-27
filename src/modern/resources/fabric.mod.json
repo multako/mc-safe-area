@@ -8,11 +8,20 @@
   "entrypoints": {
     "client": [
       "dev.safearea.SafeAreaClient"
+    ],
+    "modmenu": [
+      "dev.safearea.ModMenuIntegration"
     ]
   },
   "depends": {
     "fabricloader": ">=0.16.9",
     "minecraft": "${mc_range}",
     "fabric-api": "*"
+  },
+  "mixins": [
+    "safearea.mixins.json"
+  ],
+  "suggests": {
+    "modmenu": "*"
   }
 }
