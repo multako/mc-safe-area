@@ -8,6 +8,7 @@ def targets = [
     '1.21.3' : [family: 'classic', fapi: '0.114.1+1.21.3',  range: '>=1.21.3 <=1.21.5'],
     '1.21.11': [family: 'mid',     fapi: '0.141.1+1.21.11', range: '>=1.21.6 <=1.21.11'],
     '26.1.2' : [family: 'modern',  fapi: '0.155.3+26.1.2',  range: '>=26.1 <26.2', opener: 'open261'],
+    '26.3'   : [family: 'modern',  fapi: '0.164.0+26.3',    range: '>=26.3 <26.4', opener: 'open262'],
     '26.4'   : [family: 'modern',  fapi: '0.169.3+26.4',    range: '>=26.2',       opener: 'open262'],
 ]
 def t = targets[target]
