@@ -21,6 +21,9 @@ Bedrock-style safe area: pulls the HUD toward the centre. Type `/safearea` in ga
 - Titles, footer buttons and separator lines of the game's own menus move inward vertically. Mod screens are untouched.
 - Chat moves while typing, with a toggle (26.3 only).
 
+## 1.2.1
+- Category tabs (Create World, Statistics) move down with the safe area on 26.3 and 26.4, and the empty band under them is gone.
+
 ## Build on GitHub (nothing to install)
 1. Make a new repository and upload the contents of this folder, including `.github`.
 2. Open the Actions tab and run `build` (it also runs on push).

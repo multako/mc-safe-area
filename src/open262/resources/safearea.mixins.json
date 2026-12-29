@@ -6,7 +6,8 @@
     "LocatorMixin",
     "VersionTextMixin",
     "MenuLayoutMixin",
-    "ChatScreenMixin"
+    "ChatScreenMixin",
+    "TabBarMixin"
   ],
   "injectors": {
     "defaultRequire": 1

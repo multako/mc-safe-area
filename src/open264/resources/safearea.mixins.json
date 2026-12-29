@@ -5,7 +5,8 @@
   "client": [
     "LocatorMixin",
     "VersionTextMixin",
-    "MenuLayoutMixin"
+    "MenuLayoutMixin",
+    "TabBarMixin"
   ],
   "injectors": {
     "defaultRequire": 1

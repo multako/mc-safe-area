@@ -9,6 +9,7 @@ final class TitleMenu {
     private static final int EDGE = 12;
 
     static void register() {
+        ScreenEvents.BEFORE_INIT.register((client, screen, width, height) -> SafeArea.currentScreen = screen);
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
             if (!(screen instanceof TitleScreen)) return;
             for (Object child : screen.children()) {

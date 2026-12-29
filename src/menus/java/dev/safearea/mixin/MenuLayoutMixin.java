@@ -3,6 +3,7 @@ package dev.safearea.mixin;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.safearea.Layout;
 import dev.safearea.SafeArea;
+import net.minecraft.client.gui.components.tabs.TabNavigationBar;
 import net.minecraft.client.gui.layouts.FrameLayout;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.screens.Screen;
@@ -30,9 +31,15 @@ public class MenuLayoutMixin {
         return Math.abs(Layout.move(screen.height, SafeArea.settings.height, SafeArea.settings.offsetY, direction));
     }
 
+    /** On tabbed screens the tab bar is the header, and its bottom edge already sets the height. */
+    @Unique
+    private boolean safearea$tabbed() {
+        return screen.children().stream().anyMatch(child -> child instanceof TabNavigationBar);
+    }
+
     @ModifyReturnValue(method = "getHeaderHeight", at = @At("RETURN"))
     private int safearea$header(int original) {
-        return original + safearea$margin(1);
+        return safearea$tabbed() ? original : original + safearea$margin(1);
     }
 
     @ModifyReturnValue(method = "getFooterHeight", at = @At("RETURN"))
@@ -43,7 +50,9 @@ public class MenuLayoutMixin {
     @Inject(method = "arrangeElements", at = @At("TAIL"))
     private void safearea$place(CallbackInfo ci) {
         if (!screen.getClass().getName().startsWith("net.minecraft.")) return;
-        headerFrame.setY(safearea$margin(1) - (headerFrame.getHeight() - headerHeight) / 2);
+        if (!safearea$tabbed()) {
+            headerFrame.setY(safearea$margin(1) - (headerFrame.getHeight() - headerHeight) / 2);
+        }
         footerFrame.setY(screen.height - footerHeight - safearea$margin(-1)
                 - (footerFrame.getHeight() - footerHeight) / 2);
     }

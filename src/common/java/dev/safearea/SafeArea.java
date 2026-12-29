@@ -3,6 +3,7 @@ package dev.safearea;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.gui.screens.Screen;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -26,6 +27,8 @@ public final class SafeArea {
     public static Settings settings = load();
     /** Set by the command, consumed on the next tick so closing chat does not close the screen. */
     public static boolean openRequested;
+    /** The screen being laid out, for widgets that do not know which screen owns them. */
+    public static Screen currentScreen;
 
     private SafeArea() {}
 
